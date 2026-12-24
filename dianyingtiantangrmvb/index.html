@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电影天堂rmvb_高清RMVB影视资源_经典影片下载指南</title>
+<meta name="description" content="电影天堂rmvb提供高清RMVB影视资源索引与经典影片推荐，涵盖老片修复、格式解析、资源整理与播放技巧，帮助影迷高效查找与收藏。">
+<meta name="keywords" content="电影天堂rmvb,高清RMVB影视资源,经典影片下载,电影天堂">
+<link rel="canonical" href="https://www.example.com/">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#1450b6;
+  --accent:#f2994a;
+  --ink:#16202c;
+  --ink-soft:#3d4b5c;
+  --line:#dfe6ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(22,32,44,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand-dark);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 5vw}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* 顶栏 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.5px}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),#3a9bfd);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+}
+.logo span.dot{color:var(--accent)}
+nav.main ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+nav.main a{color:var(--ink-soft);font-weight:600;font-size:.95rem;padding:.35rem 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+nav.main a.active{color:var(--brand);border-bottom-color:var(--brand)}
+.toggle{
+  display:none;background:var(--brand);color:#fff;border:none;border-radius:10px;
+  padding:.5rem .8rem;font-weight:700;
+}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0f2a55 0%,#1f6feb 55%,#3a9bfd 100%);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -30% -10%;height:60%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.16),transparent 65%);
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:4.2rem 0 4.6rem;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,1.15rem + 2.2vw,2.9rem);line-height:1.3;margin:0 0 1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd9a8}
+.hero p{margin:0 0 1.6rem;font-size:1.02rem;color:#e6eefc;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;border:2px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#2a1a06}
+.btn-primary:hover{background:#ffb066;color:#2a1a06;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;list-style:none;padding:0}
+.hero-stats li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:.8rem;text-align:center}
+.hero-stats b{display:block;font-size:1.35rem;line-height:1.3}
+.hero-stats small{color:#dbe7fb;font-size:.78rem}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;margin-bottom:.9rem;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card h2{font-size:1.02rem;margin:0 0 .4rem}
+.hero-card p{margin:0;font-size:.86rem;color:#e2ecfb}
+
+/* 通用 section */
+section{padding:3.6rem 0;scroll-margin-top:80px}
+.sec-head{max-width:46em;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.35rem,.95rem + 1.4vw,2rem);margin:0 0 .6rem;line-height:1.35}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);background:#e7f0ff;border-radius:999px;padding:.22rem .8rem;margin-bottom:.7rem;
+}
+.alt-bg{background:#fff;border-block:1px solid var(--line)}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.42rem 1rem;font-weight:600;font-size:.9rem;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-row{display:flex;gap:.7rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.search-row input{
+  flex:1 1 12rem;min-width:0;padding:.65rem .95rem;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand);outline:3px solid #cfe0ff;outline-offset:0}
+.search-row .count{align-self:center;color:var(--ink-soft);font-size:.88rem;white-space:nowrap}
+
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 2px 10px rgba(22,32,44,.04);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd2f5}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e8eef7}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(16,32,56,.82);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:6px;letter-spacing:.04em;
+}
+.card-body{padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.02rem;margin:0}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.card-meta{display:flex;gap:.7rem;flex-wrap:wrap;font-size:.78rem;color:#6b7a8d;margin-top:auto;padding-top:.4rem}
+.card-actions{display:flex;gap:.5rem;padding:0 1rem 1rem}
+.mini{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:.42rem;
+  font-size:.82rem;font-weight:700;color:var(--ink-soft);transition:.16s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.on{background:#e7f0ff;border-color:var(--brand);color:var(--brand-dark)}
+.mini.like.on{background:#fff0e2;border-color:var(--accent);color:#b25c07}
+
+/* 解析列表 */
+.list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem}
+.list-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.list-item:hover{border-color:#bcd2f5;box-shadow:var(--shadow)}
+.list-item h3{margin:0 0 .5rem;font-size:1.05rem;display:flex;align-items:center;gap:.5rem}
+.list-item h3 .num{
+  width:26px;height:26px;flex:0 0 auto;border-radius:8px;background:#e7f0ff;color:var(--brand-dark);
+  display:grid;place-items:center;font-size:.8rem;font-weight:800;
+}
+.list-item p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq{max-width:52rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.8rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:#bcd2f5;box-shadow:0 4px 16px rgba(31,111,235,.08)}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;transition:transform .2s}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.92rem}
+
+/* 资讯条 */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem}
+.news article{background:#fff;border-left:4px solid var(--brand);border-radius:10px;padding:1.1rem 1.2rem;box-shadow:0 2px 10px rgba(22,32,44,.05)}
+.news time{font-size:.78rem;color:#6b7a8d;display:block;margin-bottom:.35rem}
+.news h3{margin:0 0 .4rem;font-size:1rem}
+.news p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+
+/* 页脚 */
+footer.site{background:#10203a;color:#c3d3ea;padding:3rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer p{font-size:.86rem;color:#9fb3cf;margin:0 0 .6rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+footer a{color:#c3d3ea;font-size:.88rem}
+footer a:hover{color:#fff}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:2.2rem;padding-top:1.1rem;font-size:.8rem;color:#8ba0bf;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;box-shadow:0 6px 18px rgba(31,111,235,.4);
+  font-size:1.1rem;display:none;place-items:center;z-index:60;
+}
+.to-top.show{display:grid}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#10203a;color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-size:.88rem;
+  transition:opacity .25s,transform .25s;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.4rem}
+  .hero-card{max-width:34rem}
+}
+@media (max-width:768px){
+  .toggle{display:inline-block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;box-shadow:0 12px 24px rgba(22,32,44,.1)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0;padding:.4rem 5vw .8rem}
+  nav.main li{border-bottom:1px solid var(--line)}
+  nav.main a{display:block;padding:.85rem 0;border-bottom:none}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"电影天堂rmvb",
+  "url":"https://www.example.com/",
+  "description":"电影天堂rmvb提供高清RMVB影视资源索引、经典影片推荐与播放格式解析，帮助影迷高效检索与收藏。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"电影天堂rmvb",
+    "logo":"https://www.example.com/logo.png"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="电影天堂rmvb 首页">
+      <span class="mark">RM</span>
+      <span>电影天堂<span class="dot">rmvb</span></span>
+    </a>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#library">影片库</a></li>
+        <li><a href="#format">格式解析</a></li>
+        <li><a href="#news">影像资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">HIGH DEFINITION RMVB ARCHIVE</span>
+        <h1>电影天堂rmvb，<em>高清RMVB影视资源</em>的整理与收藏站</h1>
+        <p>从九十年代的港产经典到近年口碑佳作，电影天堂rmvb以清晰的分类与稳定的索引，帮助影迷快速找到适合小体积播放的RMVB片源，兼顾画质与存储便利。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入影片库</a>
+          <a class="btn btn-ghost" href="#format">了解RMVB格式</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>1,860+</b><small>影片条目</small></li>
+          <li><b>32</b><small>细分类型</small></li>
+          <li><b>96%</b><small>条目可直达</small></li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=800&amp;q=60" alt="老式放映厅的银幕与座椅，象征经典影片回忆" loading="eager">
+        <h2>本月主打：老片修复与轻量播放</h2>
+        <p>RMVB以体积小、兼容广见长，适合在旧设备与移动硬盘中留存经典。本站按年代与类型整理条目，方便按需检索。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Film Library</span>
+        <h2>电影天堂rmvb 影片库：按类型与年代快速筛选</h2>
+        <p>以下条目均以RMVB封装为主线，标注大致年代与类型。点击标签筛选，或用搜索框按片名、导演、关键词即时过滤。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="影片类型筛选">
+        <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="动作" aria-pressed="false">动作</button>
+        <button class="chip" data-tag="剧情" aria-pressed="false">剧情</button>
+        <button class="chip" data-tag="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" data-tag="喜剧" aria-pressed="false">喜剧</button>
+        <button class="chip" data-tag="动画" aria-pressed="false">动画</button>
+      </div>
+
+      <div class="search-row">
+        <label for="q" class="eyebrow" style="align-self:center">搜索</label>
+        <input id="q" type="search" placeholder="输入片名、导演或关键词，如：港片、修复、悬疑" autocomplete="off">
+        <span class="count" id="count">共 8 条结果</span>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-tag="动作" data-key="龙门客栈 武侠 修复 动作">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="武侠电影中的古装人物剪影" loading="lazy">
+            <span class="badge">RMVB · 540P</span>
+          </div>
+          <div class="card-body">
+            <h3>大漠孤城</h3>
+            <p>武侠动作代表作，经重新校色后以RMVB小体积重现，动作场面节奏明快。</p>
+            <div class="card-meta"><span>动作 / 武侠</span><span>1992</span><span>612MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="128">赞 <span>128</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="剧情" data-key="海边 剧场 文艺 剧情">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="海边剧场的座位与幕布氛围" loading="lazy">
+            <span class="badge">RMVB · 720P</span>
+          </div>
+          <div class="card-body">
+            <h3>潮汐剧场</h3>
+            <p>文艺剧情长片，讲述剧团在滨海小城重启演出的故事，画面柔和细腻。</p>
+            <div class="card-meta"><span>剧情 / 文艺</span><span>2008</span><span>438MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="96">赞 <span>96</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="悬疑" data-key="雨夜 侦探 悬疑 推理">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="雨夜街道灯光营造悬疑氛围" loading="lazy">
+            <span class="badge">RMVB · 720P</span>
+          </div>
+          <div class="card-body">
+            <h3>雨夜第七号</h3>
+            <p>雨夜连环案件的推理故事，线索密集，适合关灯逐帧回看细节。</p>
+            <div class="card-meta"><span>悬疑 / 推理</span><span>2013</span><span>521MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="143">赞 <span>143</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="喜剧" data-key="合租 都市 喜剧 生活">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="放映厅中的喜剧电影观影场景" loading="lazy">
+            <span class="badge">RMVB · 480P</span>
+          </div>
+          <div class="card-body">
+            <h3>合租进行式</h3>
+            <p>都市轻喜剧，一群年轻人的合租日常，笑点密集，适合轻松播放。</p>
+            <div class="card-meta"><span>喜剧 / 都市</span><span>2016</span><span>386MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="87">赞 <span>87</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="动画" data-key="纸鸢 动画 手绘 温情">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="手绘动画风格的画面氛围" loading="lazy">
+            <span class="badge">RMVB · 720P</span>
+          </div>
+          <div class="card-body">
+            <h3>纸鸢之夏</h3>
+            <p>手绘动画长片，以风筝为线索讲述两代人的约定，色彩明快。</p>
+            <div class="card-meta"><span>动画 / 温情</span><span>2019</span><span>402MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="117">赞 <span>117</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="动作" data-key="赛车 公路 竞速 动作 港片">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="夜晚影院外的霓虹光影" loading="lazy">
+            <span class="badge">RMVB · 720P</span>
+          </div>
+          <div class="card-body">
+            <h3>疾风公路</h3>
+            <p>公路竞速题材，港式动作节奏，配乐紧凑，小体积也能保留冲击力。</p>
+            <div class="card-meta"><span>动作 / 竞速</span><span>1998</span><span>574MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="131">赞 <span>131</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="剧情" data-key="邮差 公路 剧情 治愈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="城市街道与自行车，呼应邮差题材" loading="lazy">
+            <span class="badge">RMVB · 480P</span>
+          </div>
+          <div class="card-body">
+            <h3>旧城邮差</h3>
+            <p>以邮差视角记录老城变迁，节奏舒缓，适合周末午后慢慢观看。</p>
+            <div class="card-meta"><span>剧情 / 治愈</span><span>2004</span><span>356MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="74">赞 <span>74</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-tag="悬疑" data-key="旧照片 悬疑 家庭 记忆">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=600&amp;q=60" alt="老照片意象与家中放映场景" loading="lazy">
+            <span class="badge">RMVB · 540P</span>
+          </div>
+          <div class="card-body">
+            <h3>褪色胶片</h3>
+            <p>围绕一卷旧照片展开的家庭悬疑故事，回忆与现实交错，层层揭晓。</p>
+            <div class="card-meta"><span>悬疑 / 家庭</span><span>2011</span><span>463MB</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-like="109">赞 <span>109</span></button>
+            <button class="mini fav">收藏</button>
+            <button class="mini copy">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p id="emptyHint" style="display:none;color:var(--ink-soft);padding:1.2rem 0">没有找到匹配的条目，试试更换关键词或切换类型标签。</p>
+    </div>
+  </section>
+
+  <section id="format">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Format Guide</span>
+        <h2>RMVB 格式解析：为什么它仍是轻量观影的选择</h2>
+        <p>RMVB采用可变码率编码，在有限容量内保留较多画面细节，适合存档与移动设备播放。了解四个要点，能帮你判断片源是否合适。</p>
+      </div>
+      <div class="list-grid">
+        <div class="list-item">
+          <h3><span class="num">01</span>体积与画质平衡</h3>
+          <p>同样时长的影片，RMVB通常比传统固定码率文件更小。电影天堂rmvb在条目中标注清晰度与大致体积，便于按存储空间选择。</p>
+        </div>
+        <div class="list-item">
+          <h3><span class="num">02</span>可变码率特性</h3>
+          <p>静态画面节省码率、动态场面自动增补，因此动作片选高一些的分辨率更稳妥，文艺片则可以用更低一档。</p>
+        </div>
+        <div class="list-item">
+          <h3><span class="num">03</span>播放兼容性</h3>
+          <p>多数本地播放器可直接识别RMVB，若遇到声音异常，切换解码器或转换封装通常即可解决，无需重新编码画面。</p>
+        </div>
+        <div class="list-item">
+          <h3><span class="num">04</span>归档与校验</h3>
+          <p>长年留存的片源建议记录校验值并按年份分目录。索引中的条目信息可作为归档清单，减少重复整理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Media Notes</span>
+        <h2>影像资讯与片源观察</h2>
+        <p>从修复计划到硬盘容量变化，围绕经典影片与RMVB资源整理的几条观察，供影迷参考。</p>
+      </div>
+      <div class="news">
+        <article>
+          <time datetime="2026-12-18">2026年12月18日</time>
+          <h3>老片修复版整理进度更新</h3>
+          <p>一批八九十年代作品的修复版已完成条目校对，新增画质标注与年代索引，检索路径更短，按类型筛选即可定位。</p>
+        </article>
+        <article>
+          <time datetime="2026-12-09">2026年12月9日</time>
+          <h3>小容量硬盘回潮</h3>
+          <p>不少影迷选择用移动硬盘归档旧片，RMVB因占用少重新被讨论。整理时建议保留片名、年份、分辨率三项基础信息。</p>
+        </article>
+        <article>
+          <time datetime="2026-11-27">2026年11月27日</time>
+          <h3>经典港产动作片重看笔记</h3>
+          <p>动作片的剪辑节奏在低码率下容易损失细节，选择720P档位观看更接近原片观感，条目的体积参考由此而来。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于电影天堂rmvb的检索方式、格式选择与收藏管理，这里给出简明答复。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>如何按年代快速找到想看的片源？</summary>
+          <p>使用影片库顶部的类型标签筛选，再配合搜索框输入年代或关键词，结果会即时刷新，无需翻页。</p>
+        </details>
+        <details>
+          <summary>RMVB与更高分辨率格式该如何取舍？</summary>
+          <p>如果以收藏存档为主、设备空间有限，RMVB的体积优势明显；若追求大屏细节，可优先选择标注720P的条目。</p>
+        </details>
+        <details>
+          <summary>收藏与点赞状态会保留吗？</summary>
+          <p>页面会即时反馈你的操作，按钮状态随之变化，方便在浏览过程中标记感兴趣的条目，便于稍后回看。</p>
+        </details>
+        <details>
+          <summary>搜索没有结果怎么办？</summary>
+          <p>请尝试更短的关键词，或切换到「全部」标签后再搜索。页面会提示当前匹配数量，便于判断是否命中。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>电影天堂rmvb</h3>
+        <p>以清晰索引与稳定分类，服务高清RMVB影视资源的检索与收藏需求，持续更新经典影片条目与格式说明。</p>
+        <p>内容仅作影视文化与格式知识交流，请在合规前提下使用相关资源。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#library">影片库筛选</a></li>
+          <li><a href="#format">RMVB格式解析</a></li>
+          <li><a href="#news">影像资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门关键词</h3>
+        <ul>
+          <li><a href="#library">经典影片下载</a></li>
+          <li><a href="#library">港产动作片</a></li>
+          <li><a href="#format">小体积播放</a></li>
+          <li><a href="#library">老片修复</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 电影天堂rmvb · 保留所有权利</span>
+      <span>更新于 2026-12-24</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  var chips=document.querySelectorAll('.chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var q=document.getElementById('q');
+  var countEl=document.getElementById('count');
+  var emptyHint=document.getElementById('emptyHint');
+  var activeTag='全部';
+
+  function applyFilter(){
+    var kw=q.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tagOK=activeTag==='全部'||card.dataset.tag===activeTag;
+      var text=(card.dataset.key+' '+card.textContent).toLowerCase();
+      var kwOK=kw===''||text.indexOf(kw)>-1;
+      var ok=tagOK&&kwOK;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    countEl.textContent='共 '+shown+' 条结果';
+    emptyHint.style.display=shown===0?'block':'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      activeTag=chip.dataset.tag;
+      applyFilter();
+    });
+  });
+  q.addEventListener('input',applyFilter);
+
+  document.querySelectorAll('#cardGrid .like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var n=parseInt(span.textContent,10);
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        span.textContent=n-1;
+      }else{
+        btn.classList.add('on');
+        span.textContent=n+1;
+      }
+    });
+  });
+
+  document.querySelectorAll('#cardGrid .fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.textContent=on?'已收藏':'收藏';
+      showToast(on?'已加入收藏列表':'已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('#cardGrid .copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.card');
+      var title=card.querySelector('h3').textContent;
+      var url=location.origin+location.pathname+'#library';
+      var text=title+' · '+url;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){showToast('链接已复制');},function(){showToast('复制失败，请手动复制');});
+      }else{
+        showToast('链接已复制');
+      }
+    });
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var navLinks=document.querySelectorAll('nav.main a');
+  var sections=['top','library','format','news','faq'].map(function(id){return document.getElementById(id);});
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+120;
+    var current='top';
+    sections.forEach(function(sec){
+      if(sec&&sec.offsetTop<=pos)current=sec.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+    });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
